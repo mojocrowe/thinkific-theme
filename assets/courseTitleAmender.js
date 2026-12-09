@@ -1,22 +1,16 @@
-/**
- * Remove text from course titles
- */
-(function () {
-  const TEXT_TO_REMOVE = ["(B2C)", "(HBS)"];
+/** Remove internal markers from program and course titles. */
+const mojoAmendCourseTitles = (pathway) => {
+  if (!pathway && !window.location.pathname.includes('/bundles/')) return;
 
-  if (!window.location.pathname.includes("/bundles/")) {
-    return;
-  }
+  const markers = /\s*\((?:B2C|HBS)\)/g;
+  const pageTitle = document.title;
+  const amendedPageTitle = pageTitle.replace(markers, '');
+  if (amendedPageTitle !== pageTitle) document.title = amendedPageTitle;
 
-  TEXT_TO_REMOVE.forEach((text) => {
-    document.title = document.title.replace(` ${text}`, "");
+  if (!pathway) return;
+  pathway.querySelectorAll('h4').forEach((heading) => {
+    const title = heading.textContent;
+    const amended = title.replace(markers, '');
+    if (amended !== title) heading.textContent = amended.trim();
   });
-
-  const allCourseTitles = document.querySelectorAll(".kapow-spt h4");
-
-  allCourseTitles.forEach((title) => {
-    TEXT_TO_REMOVE.forEach((text) => {
-      title.textContent = title.textContent.replace(` ${text}`, "");
-    });
-  });
-})();
+};

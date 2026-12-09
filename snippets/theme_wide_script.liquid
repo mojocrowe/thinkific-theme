@@ -1,10 +1,17 @@
 {% comment %}
-  Theme-wide Javascript that will be run on page load of all pages of the theme.
-
-  Any javascript in the page should be placed inside a script tag, or
-  you can place it within the script tag defined below.
-
-  It is included near the bottom of the page.
+  Load the theme enhancements before the deferred learning-experience initializer.
 {% endcomment %}
 
+<script src="{{ 'set-learning-attribute.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'program-link-url.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'program-card-action.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'courseTitleAmender.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'program-badge-removal.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'module-link-label.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'pathway-module-labels.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'mobile-account-navigation.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'password-visibility.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'mobile-menu-inert.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'mobile-menu-focus.js' | theme_asset_url }}" defer></script>
+<script src="{{ 'mobile-menu.js' | theme_asset_url }}" defer></script>
 <script src="{{ 'learning-experience.js' | theme_asset_url }}" defer></script>
